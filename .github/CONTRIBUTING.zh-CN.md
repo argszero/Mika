@@ -37,7 +37,7 @@ tools/check.sh                                # CI 跑的全部检查；也可�
 - README 里夹在 `generated` 标记之间的段落由 `./gradlew updateReadme` 生成，不要手改；单元测试会检查它们没过期。
 - README 有几种语言：仓库根目录的英文 `README.md` 是原文，译文都在 `docs/readme/`。改了 README.md 以后，`ReadmeTranslationsTest` 会列出过期的译文并给出要换上的新指纹。欢迎母语使用者直接提 PR 改进译文。
 - 沙箱的原生程序和自带运行环境已在仓库里；重新构建见 [`tools/sandbox/README.md`](../tools/sandbox/README.md)。
-- 不需要 JDK 或 Android SDK 的翻译 key 检查与多语对照 CSV 导出见 [`tools/i18n/README.md`](../tools/i18n/README.md)。轻量检查覆盖当前全部 11 种 UI 语言（含 Arabic 和 Persian），但不能替代 JVM `StringResourcesTest` 对精确占位符、CLDR 复数规则和语言注册的权威检查。
+- 不需要 JDK 或 Android SDK 的翻译 key 检查与多语对照 CSV 导出见 [`tools/i18n/README.md`](../tools/i18n/README.md)。轻量检查覆盖资源目录里定义的全部 UI 语言（含 Arabic 和 Persian），并报告实际发现了几种，但不能替代 JVM `StringResourcesTest` 对精确占位符、CLDR 复数规则和语言注册的权威检查。
 - 真机评测见 [`eval/README.md`](../eval/README.md)。
 
 ### CI

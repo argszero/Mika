@@ -37,7 +37,7 @@ The debug build is not precompiled and its UI is several times slower; use the p
 - README sections between the `generated` markers are produced by `./gradlew updateReadme`; don't edit them by hand. Unit tests check that they are up to date.
 - The README comes in several languages: the English `README.md` at the root is the original and the translations are in `docs/readme/`. When README.md changes, `ReadmeTranslationsTest` lists the stale translations and prints the new fingerprint to put at their top. Native speakers are welcome to improve a translation with a PR.
 - The sandbox's native binaries and bundled runtime are checked into the repository; to rebuild them see [`tools/sandbox/README.md`](../tools/sandbox/README.md).
-- For translation key checks and a multi-language reference CSV without a JDK or Android SDK, see [`tools/i18n/README.md`](../tools/i18n/README.md). These lightweight checks cover all 11 current UI languages, including Arabic and Persian, but do not replace the JVM `StringResourcesTest` checks for exact placeholders, CLDR plural rules and language registration.
+- For translation key checks and a multi-language reference CSV without a JDK or Android SDK, see [`tools/i18n/README.md`](../tools/i18n/README.md). These lightweight checks cover every UI language the resource folders define — Arabic and Persian among them — and report how many they discovered, but do not replace the JVM `StringResourcesTest` checks for exact placeholders, CLDR plural rules and language registration.
 - For on-device evaluation see [`eval/README.md`](../eval/README.md).
 
 ### CI
