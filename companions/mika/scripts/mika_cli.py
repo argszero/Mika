@@ -38,6 +38,9 @@ MAX_RESPONSE = 4 * 1024 * 1024
 FILE_CHUNK = 128 * 1024
 MAX_ATTACH_BYTES = 200 * 1024 * 1024
 MAX_ATTACH_FILES = 9
+# 下载单个结果文件时 CLI 自己的上限。手机能导出更大的文件(任务共享额度 500 MiB),
+# 所以超过这里不是手机给的尺寸不合法,是 CLI 不肯读——报错要说清是哪一边的上限。
+DOWNLOAD_LIMIT = 100 * 1024 * 1024
 HANDOFF = {"waiting_for_answer", "waiting_on_phone"}
 TERMINAL = {"done", "failed", "cancelled"}
 STATUSES = TERMINAL | HANDOFF | {"starting", "queued", "running", "paused"}
@@ -429,8 +432,12 @@ def result_file(client, task_id, file_id):
     result = task_snapshot(client.request("GET", "/tasks/" + task_id), client, task_id=task_id)
     for item in result.get("files", []):
         if isinstance(item, dict) and item.get("id") == file_id:
-            if type(item.get("size")) is not int or not 0 <= item["size"] <= 100 * 1024 * 1024:
+            size = item.get("size")
+            if type(size) is not int or size < 0:
                 raise CliError("protocol", "Invalid result file size.")
+            if size > DOWNLOAD_LIMIT:
+                raise CliError("file_too_large", "The result file is %d MiB; the CLI downloads at most %d MiB."
+                               % (math.ceil(size / 1024 / 1024), DOWNLOAD_LIMIT >> 20))
             return item
     raise CliError("file_not_found", "This file is not available for the selected task.", 1, http_status=404)
 
