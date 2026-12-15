@@ -55,7 +55,7 @@ mika --adb-server-port 5038 devices --json
 mika --adb-server-port 5038 connect --device SERIAL --json
 ```
 
-Pass the same option to later `doctor`, `task`, `ui` and `notification-doctor` commands. This is the port of the computer's ADB server, unrelated to Mika's listening port on the phone, and it cannot be combined with `--url`. Without it, adb's own choice applies (including the `ANDROID_ADB_SERVER_PORT` environment variable). Wireless ADB devices must be connected again on the new server with `adb -P 5038 connect`. Some phones restart `adbd` when USB is replugged, which ends a helper started over USB; once wireless debugging is paired in Mika, the phone restarts its helper by itself.
+It is a connection option like `--device`, accepted by every subcommand. This is the port of the computer's ADB server, unrelated to Mika's listening port on the phone, and it cannot be combined with `--url`. Without it, adb's own choice applies (including the `ANDROID_ADB_SERVER_PORT` environment variable). Wireless ADB devices must be connected again on the new server with `adb -P 5038 connect`. Some phones restart `adbd` when USB is replugged, which ends a helper started over USB; once wireless debugging is paired in Mika, the phone restarts its helper by itself.
 
 For LAN/private-network access explicitly enabled in the phone's settings:
 
