@@ -1032,7 +1032,7 @@ def main(argv=None):
                 setattr(args, key, default)
         if hasattr(args, "mika_package"):
             if args.command in {"devices", "notification-doctor"}:
-                raise CliError("arguments", "Put the Mika --package option on connect, doctor, screen, task or ui.")
+                raise CliError("arguments", "Mika's --package selects the Mika build over ADB; devices only lists phones and has no build to pick, and notification-doctor's --package names the app to inspect.")
             if args.url:
                 raise CliError("arguments", "The Mika --package option cannot be used with --url.")
         if args.url and args.adb_server_port is not None:

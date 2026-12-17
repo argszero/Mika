@@ -509,6 +509,31 @@ else:
             self.assertIn("cannot be used with --url", body["error"]["message"])
             self.assertEqual([], server.calls)
 
+    def test_mika_package_rejection_names_the_reason_not_a_command_list(self):
+        # devices is the only command with no build to pick, and notification-doctor's own
+        # --package names the app to inspect; both messages must say so instead of listing
+        # the commands that accept the option, which the parser grows on its own.
+        for command, expected in (("devices", "no build to pick"),
+                                  ("notification-doctor --package com.example.app", "names the app to inspect")):
+            with self.subTest(command=command):
+                result, body = self.invoke("--package", "com.wangzan101.mika.dev", *command.split())
+                self.assertEqual(2, result.returncode, body)
+                self.assertEqual("arguments", body["error"]["code"])
+                self.assertIn(expected, body["error"]["message"])
+
+    def test_mika_package_is_accepted_by_every_adb_command_like_device(self):
+        cli = load_cli()
+        for argv in (["--package", "com.a", "device", "state"],
+                     ["device", "state", "--package", "com.a"],
+                     ["--package", "com.a", "call", "state"],
+                     ["--package", "com.a", "miniapp", "list"],
+                     ["--package", "com.a", "screen"],
+                     ["--package", "com.a", "task", "list"],
+                     ["--package", "com.a", "ui"]):
+            with self.subTest(argv=argv):
+                args = cli.parser().parse_args(argv)
+                self.assertEqual("com.a", args.mika_package)
+
     def test_notification_doctor_package_still_targets_the_app_to_inspect(self):
         cli = load_cli()
         args = cli.parser().parse_args(["notification-doctor", "--package", "android"])
